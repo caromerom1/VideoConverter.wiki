@@ -12,7 +12,7 @@ Rutas críticas de los usuarios en la aplicación (servicios que generan más va
 
 * **Subir una tarea** 
 
-* **Proceso de conversión **
+* **Proceso de conversión**
 
 Estos escenarios no se van a testear como un escenario en conjunto, ambos se testearán de manera aislada. 
 
@@ -56,7 +56,7 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 
 ## Formato de resultados 
 
-_Nombre de la prueba_ ,__Criterio de aceptación a medir__
+_Nombre de la prueba_ , __Criterio de aceptación a medir__
 
 | Numero de iteración  | Resultado obtenido |Resultado esperado |
 | ------------- | ------------- |------------- |
