@@ -1,0 +1,1 @@
+### Análisis de capacidad de convertidor. 
