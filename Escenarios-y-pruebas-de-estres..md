@@ -1,8 +1,8 @@
 # Análisis de capacidad de convertidor. 
 ## Infraestructura actual y esperada: 
-En esta primera semana la aplicación está corriendo en un entorno local, la aplicación esta dockerisada por lo tanto todas las instalaciones y software necesario esta virtualizado. Podemos decir en principio que la infraestructura en términos de recursos computacionales, CPU, Memorias, Discos y Red son los que la maquina local provee. Sin embargo, se espera que a lo largo de las semanas esta infraestructura vaya cambiando y se pase a una solución en la nube. 
+En esta primera semana la aplicación está corriendo en un entorno local, la aplicación esta dockerizada por lo tanto todas las instalaciones y software necesario esta virtualizado. Puede decirse en principio que la infraestructura en términos de recursos computacionales, CPU, Memorias, Discos y Red son los que la maquina local provee. Sin embargo, se espera que a lo largo de las semanas esta infraestructura vaya cambiando y se pase a una solución en la nube. 
 
-Se espera que el entorno de pruebas sea en una máquina virtual que este en la nube corriendo diferentes contenedores, entre otros el de la API en sí misma. Por el mismo hecho de que la infraestructura y la solución tecnológica de despliegue va a cambiar es que se tiene este documento de análisis de capacidad, para seguir una ruta de Escenario de pruebas para los diferentes escenarios que se vayan a implementar. El objetivo es poder determinar la capacidad de la aplicación de conversión de archivos, en términos de lanzamiento de peticiones, usuarios en simultaneo utilizando la aplicación entre otras. En resumen, dada una infraestructura X cual será la capacidad de la misma. 
+Se espera que el entorno de pruebas sea en una máquina virtual que esté en la nube corriendo diferentes contenedores, entre otros el de la API en sí misma. Por el mismo hecho de que la infraestructura y la solución tecnológica de despliegue va a cambiar, es que se tiene este documento de análisis de capacidad para seguir una ruta de escenario de pruebas para los diferentes escenarios que se vayan a implementar. El objetivo es poder determinar la capacidad de la aplicación de conversión de archivos, en términos de lanzamiento de peticiones, usuarios en simultáneo utilizando la aplicación entre otras. En resumen, dada una infraestructura X cual será la capacidad de la misma. 
 
 ## Escenarios clave: 
 
@@ -10,13 +10,13 @@ Escenarios en los que se harán pruebas de carga. En lo posible se tratara de ma
 
 Rutas críticas de los usuarios en la aplicación (servicios que generan más valor al usuario): 
 
-* **Subir una tarea** 
+* **Subir una video** 
 
-* **Proceso de conversión**
+* **Proceso de conversión de video**
 
 Estos escenarios no se van a testear como un escenario en conjunto, ambos se testearán de manera aislada. 
 
-### Subir Tarea
+### Subir Video
 
 Testea la capa web de la aplicación la API en sí, esta ruta se encuentra en el endpoint **api/tasks**. 
 
@@ -42,9 +42,9 @@ Para aislarse el testeo de esta ruta se deshabilita el proceso de conversión.
 
 Testea la capa de procesamiento de información. Pará aislar el testeo se van a dejar los procesos en la cola que utiliza el proceso de conversión y se va a trabajar a partir de ese punto. 
 
-* Objetivo: Determinar cuántos archivos puedo convertir en el intervalo de 1 minuto. 
+* Objetivo: Determinar cuántos archivos pueden convertirse en el intervalo de 1 minuto. 
 
-* Descripción general: Se va a determinar cuántos archivos se pueden procesar dado un intervalo de tiempo específico, por medio de un script que tome las mediciones de tiempo y cuente de los procesos que fueron encolados cuantos resultaron en la salida como convertidos. Él script debe retornar como salida un delta de conversión de archivos. En este escenario también se tiene que medir el estado y los recursos utilizados por la maquina al momento de procesar los archivos. 
+* Descripción general: Se va a determinar cuántos archivos se pueden procesar dado un intervalo de tiempo específico, por medio de un script que tome las mediciones de tiempo y cuente de los procesos que fueron encolados y cuántos se convirtieron exitosamente. El script debe retornar como salida un delta de conversión de archivos. En este escenario también se tiene que medir el estado y los recursos utilizados por la maquina al momento de procesar los archivos. 
 
 * Tipos de prueba a realizar: Prueba de carga sobre el componente de conversión. 
 
