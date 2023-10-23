@@ -62,7 +62,6 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 ## Formato de resultados 
 
 _Nombre de la prueba_ 
-_Criterio de aceptación a medir_
 
 | Numero de iteración  | Resultado obtenido Criterio 1 |Resultado esperado Criterio 1|...|Resultado obtenido Criterio n |Resultado esperado Criterio n|
 | ------------- | ------------- |------------- | ------------- | ------------- |------------- |
@@ -71,4 +70,4 @@ _Criterio de aceptación a medir_
 |Resultado| promedio resultados criterio 1|20|...| promedio resultados criterio n   |20 |
 ||Criterio se cumple Si/No|||Criterio se cumple Si/No||
 
-Resultado Exitoso/No exitoso
+_Resultado Exitoso/No exitoso_
