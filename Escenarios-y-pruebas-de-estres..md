@@ -61,4 +61,5 @@ _Nombre de la prueba_ ,__Criterio de aceptación a medir__
 | Numero de iteración  | Resultado obtenido |Resultado esperado |
 | ------------- | ------------- |------------- |
 | Iteración 1| 10   |20 |
-||promedio|20|
+| Iteración n| ...   |20 |
+|Resultado|_promedio resultados_|20|
