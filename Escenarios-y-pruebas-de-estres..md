@@ -36,7 +36,7 @@ Para aislarse el testeo de esta ruta se deshabilita el proceso de conversión.
 
 * Configuración del sistema: Variable a través de las semanas. 
 
-**Proceso de conversión: **
+**Proceso de conversión:**
 
 Testea la capa de procesamiento de información. Pará aislar el testeo se van a dejar los procesos en la cola que utiliza el proceso de conversión y se va a trabajar a partir de ese punto. 
 
@@ -54,6 +54,4 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 
 * Configuración del sistema: Variable a través de las semanas. 
 
- 
-
-Formato de resultados 
+## Formato de resultados 
