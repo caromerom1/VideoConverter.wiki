@@ -64,10 +64,11 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 _Nombre de la prueba_ 
 _Criterio de aceptación a medir_
 
-| Numero de iteración  | Resultado obtenido |Resultado esperado |
-| ------------- | ------------- |------------- |
-| Iteración 1| 10   |20 |
-| Iteración n| ...   |20 |
-|Resultado|_promedio resultados_|20|
+| Numero de iteración  | Resultado obtenido Criterio 1 |Resultado esperado Criterio 1|...|Resultado obtenido Criterio n |Resultado esperado Criterio n|
+| ------------- | ------------- |------------- | ------------- | ------------- |------------- |
+| Iteración 1| 10   |20 |...|10   |20 |
+| Iteración n| ...   |20 |...|10   |20 |
+|Resultado| promedio resultados criterio 1|20|...| promedio resultados criterio n   |20 |
+||Criterio se cumple Si/No|||Criterio se cumple Si/No||
 
 Resultado Exitoso/No exitoso
