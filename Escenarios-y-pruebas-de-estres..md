@@ -61,8 +61,13 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 
 ## Formato de resultados 
 
-_Nombre de la prueba_ 
+**Descripcion de la infraestructura utilizada al momento de realizar las pruebas**
+* La descripción de la arquitectura del sistema (a nivel de aplicación y a nivel de infraestructura).
+* Detalles específicos de la infraestructura (Ejemplo: CPU, Memoria, Almacenamiento).
+* Detalles específicos del software (Ejemplo: Sistema Operativo, versiones del software de soporte).
+* Sistemas de terceros o externos requeridos (Ejemplo: la conexión con un sistema de correo electrónico en la nube).
 
+_Nombre de la prueba_ 
 | Numero de iteración  | Resultado obtenido Criterio 1 |Resultado esperado Criterio 1|...|Resultado obtenido Criterio n |Resultado esperado Criterio n|
 | ------------- | ------------- |------------- | ------------- | ------------- |------------- |
 | Iteración 1| 10   |20 |...|10   |20 |
