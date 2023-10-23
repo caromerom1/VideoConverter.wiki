@@ -7,12 +7,14 @@ En esta vista se puede ver a alto nivel se puede ver las características princi
 
 ## Vista de despliegue
 
-En esta vista podemos validar que la aplicación se ejecuta en 4 contenedores, uno por componente.
+En esta vista podemos validar la distribución de la aplicación, para el caso puntual de VideoConverter, esta se va a distribuir en 4 contenedores. En esta vista se puede evidenciar la topología de los contenedores implementados, facilitando el despliegue e implementación, por otro lado, la modularización de la aplicación permite mejorar la seguridad.
 
 ![Vista_despliegue](https://github.com/caromerom1/VideoConverter/assets/124220935/62d377fd-f0e4-44b5-a172-15dc2dc9c735)
 
 
 ## Vista de información
+
+A continuación se muestra a alto nivel el manejo de la información y la data de la aplicación, en esta se puede evidenciar que la aplicación hace uso de dos bases de datos, una PostgresDB, en la cual se almacena toda la información relacionada con los usuarios, los videos y las conversiones realizadas, y, por otro lado, se encuentra una RedisDB, en la cual se almacena el estado de las tareas de conversión. Esta modularización permite favorecer seguridad y escalabilidad.
 
 ![Vista de información](https://github.com/caromerom1/VideoConverter/assets/124220935/d57dd8e9-0449-49fb-92df-03f6b6ee45a7)
 
