@@ -28,8 +28,10 @@ Para aislarse el testeo de esta ruta se deshabilita el proceso de conversión.
 
 * Tipos de prueba a realizar: Prueba de capacidad. 
 
-* Criterios de aceptación: 
-
+* Criterios de aceptación:
+1. Se espera que sea posible realizar al menos 100 peticiones por segundo.
+2. El tiempo de respuesta de una petición no debe ser superior a 300 milisegundos.  
+ 
 * Datos de prueba: Se va a cargar un archivo de video de 50mb en cada petición. 
 
 * Iteraciones: 4 iteraciones. 
@@ -47,6 +49,9 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 * Tipos de prueba a realizar: Prueba de carga sobre el componente de conversión. 
 
 * Criterios de aceptación: 
+1. Se espera poder convertir un mínimo de 7 archivos por minuto. 
+2. Se espera que el tiempo de conversión de un archivo no sea superior a 20 segundos. 
+3. Se espera que no se utilice más del 70% de la capacidad del procesador al momento de ejecutar este proceso.
 
 * Datos de prueba: Videos precargados en la carpeta de entrada y los procesos encolados, se van a utilizar 20 archivos de video, de 10mb a 50mb cada uno. 
 
@@ -56,10 +61,13 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 
 ## Formato de resultados 
 
-_Nombre de la prueba_ , __Criterio de aceptación a medir__
+_Nombre de la prueba_ 
+_Criterio de aceptación a medir_
 
 | Numero de iteración  | Resultado obtenido |Resultado esperado |
 | ------------- | ------------- |------------- |
 | Iteración 1| 10   |20 |
 | Iteración n| ...   |20 |
 |Resultado|_promedio resultados_|20|
+
+Resultado Exitoso/No exitoso
