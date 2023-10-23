@@ -16,7 +16,7 @@ Rutas críticas de los usuarios en la aplicación (servicios que generan más va
 
 Estos escenarios no se van a testear como un escenario en conjunto, ambos se testearán de manera aislada. 
 
-**Subir Tarea: **
+**Subir Tarea** :
 
 Testea la capa web de la aplicación la API en sí, esta ruta se encuentra en el endpoint **api/tasks**. 
 
@@ -36,7 +36,7 @@ Para aislarse el testeo de esta ruta se deshabilita el proceso de conversión.
 
 * Configuración del sistema: Variable a través de las semanas. 
 
-**Proceso de conversión:**
+**Proceso de conversión** :
 
 Testea la capa de procesamiento de información. Pará aislar el testeo se van a dejar los procesos en la cola que utiliza el proceso de conversión y se va a trabajar a partir de ese punto. 
 
