@@ -11,7 +11,9 @@ En esta vista podemos validar que la aplicación se ejecuta en 4 contenedores, u
 ![Vista_despliegue](https://github.com/caromerom1/VideoConverter/assets/124220935/62d377fd-f0e4-44b5-a172-15dc2dc9c735)
 
 
+## Vista de información
 
+![Vista de información](https://github.com/caromerom1/VideoConverter/assets/124220935/bc9c86f0-1d66-45da-93a1-e76ba924659d)
 
 
 
