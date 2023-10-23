@@ -55,3 +55,10 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 * Configuración del sistema: Variable a través de las semanas. 
 
 ## Formato de resultados 
+
+_Nombre de la prueba_ ,__Criterio de aceptación a medir__
+
+| Numero de iteración  | Resultado obtenido |Resultado esperado |
+| ------------- | ------------- |------------- |
+| Iteración 1| 10   |20 |
+||promedio|20|
