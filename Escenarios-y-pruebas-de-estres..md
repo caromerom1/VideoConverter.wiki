@@ -6,7 +6,7 @@ Se espera que el entorno de pruebas sea en una máquina virtual que este en la n
 
 ## Escenarios clave: 
 
-Escenarios en los que se harán pruebas de carga. 
+Escenarios en los que se harán pruebas de carga. En lo posible se tratara de mantener estos dos escenarios durante todo el curso, pero puede que algunos criterios cambien a través del tiempo en base a la experiencia que vayamos adquiriendo en el uso de las tecnologias.
 
 Rutas críticas de los usuarios en la aplicación (servicios que generan más valor al usuario): 
 
