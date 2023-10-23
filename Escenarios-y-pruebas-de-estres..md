@@ -67,7 +67,7 @@ Testea la capa de procesamiento de información. Pará aislar el testeo se van a
 * Detalles específicos del software (Ejemplo: Sistema Operativo, versiones del software de soporte).
 * Sistemas de terceros o externos requeridos (Ejemplo: la conexión con un sistema de correo electrónico en la nube).
 
-_Nombre de la prueba_ 
+_Escenario a probar_ 
 | Numero de iteración  | Resultado obtenido Criterio 1 |Resultado esperado Criterio 1|...|Resultado obtenido Criterio n |Resultado esperado Criterio n|
 | ------------- | ------------- |------------- | ------------- | ------------- |------------- |
 | Iteración 1| 10   |20 |...|10   |20 |
@@ -76,3 +76,8 @@ _Nombre de la prueba_
 ||Criterio se cumple Si/No|||Criterio se cumple Si/No||
 
 _Resultado Exitoso/No exitoso_
+
+## Herramientas para la prueba: 
+
+* Jmeter: Permite simular un gran número de usuarios virtuales que envían solicitudes al servidor para evaluar cómo maneja la aplicación la carga. 
+* Scripts de python personalizados 
