@@ -80,4 +80,4 @@ _Resultado Exitoso/No exitoso_
 ## Herramientas para la prueba: 
 
 * Jmeter: Permite simular un gran número de usuarios virtuales que envían solicitudes al servidor para evaluar cómo maneja la aplicación la carga. 
-* Scripts de python personalizados 
+* Scripts de python personalizados para medir el rendimiento de la capa batch de la aplicacion.
