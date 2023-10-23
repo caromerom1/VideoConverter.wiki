@@ -18,7 +18,7 @@ Estos escenarios no se van a testear como un escenario en conjunto, ambos se tes
 
 ### Subir Video
 
-Testea la capa web de la aplicación la API en sí, esta ruta se encuentra en el endpoint **api/tasks**. 
+Testea la capa web de la aplicación la API en sí, esta ruta se encuentra en el endpoint POST **api/tasks**. 
 
 Para aislarse el testeo de esta ruta se deshabilita el proceso de conversión. 
 
