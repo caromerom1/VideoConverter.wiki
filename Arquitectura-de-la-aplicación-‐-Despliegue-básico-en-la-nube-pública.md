@@ -1,0 +1,25 @@
+## Vista funcional
+
+En esta vista se puede ver a alto nivel se puede ver las características principales del VideoConverter, en la cual se puede ver las funciones principales de este. Por otro lado, podemos evidenciar la arquitectura a un alto nivel de la misma. Adicionalmente, se puede evidenciar la conexión y la comunicación entre los componentes de esta aplicación.
+
+![Vista-Funcional](https://github.com/caromerom1/VideoConverter/assets/124220935/c7598705-96d4-4302-8675-8100b3d46064)
+
+
+## Vista de despliegue
+
+En esta vista podemos validar la distribución de la aplicación, para el caso puntual de VideoConverter, esta se va a distribuir en 4 VMs de compute engine y una instancia de base de datos de Cloud SQL de postgres. En esta vista se puede evidenciar la topología de los contenedores implementados, facilitando el despliegue e implementación, por otro lado, la modularización de la aplicación permite mejorar la seguridad.
+
+![Vista-despliegue](https://github.com/caromerom1/VideoConverter/assets/124220935/b35f850c-81e4-46f3-a34d-8da7ff10cd1a)
+
+
+## Vista de información
+
+A continuación se muestra a alto nivel el manejo de la información y la data de la aplicación, en esta se puede evidenciar que la aplicación hace uso de dos bases de datos, una CloudSQLPostgres, en la cual se almacena toda la información relacionada con los usuarios, los videos y las conversiones realizadas. Por otro lado, se encuentra una RedisDB, en la cual se almacena el estado de las tareas de conversión. Esta modularización permite favorecer seguridad y escalabilidad. Adicionalmente, se presenta un servidor NFSServer, en el cual se almacenan los videos que se suben y se convierten.
+
+![Vista-información](https://github.com/caromerom1/VideoConverter/assets/124220935/b3fe39cf-70ed-4f86-a2fc-e787daaa2d19)
+
+
+## Vista de concurrencia
+En esta vista de concurrencia podemos evaluar la coordinación y ejecución simultánea de las tareas del VideoConverter. Por otro lado, esto facilita la escalabilidad a la hora de implementar esta aplicación en la nube.
+
+![Vista-concurrencia](https://github.com/caromerom1/VideoConverter/assets/124220935/1536dfb2-3ba3-4a97-bd81-064e1757deee)
