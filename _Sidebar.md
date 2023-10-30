@@ -12,7 +12,7 @@
 
 * [Arquitectura de la aplicación](https://github.com/caromerom1/VideoConverter/wiki/Arquitectura-de-la-aplicaci%C3%B3n-%E2%80%90-Despliegue-b%C3%A1sico-en-la-nube-p%C3%BAblica)
 
-* [Escenarios y pruebas de estrés](https://github.com/caromerom1/VideoConverter/wiki/Escenarios-y-pruebas-de-estr%C3%A9s)
+* [Escenarios y pruebas de estrés](https://github.com/caromerom1/VideoConverter/wiki/Escenarios-y-pruebas-de-estr%C3%A9s-%E2%80%90-Despliegue-b%C3%A1sico-en-la-nube-p%C3%BAblica)
 
 * [Video sustentación](https://github.com/caromerom1/VideoConverter/wiki/Video-sustentaci%C3%B3n-%E2%80%90-Despliegue-B%C3%A1sico-en-la-nube-p%C3%BAblica)
 
