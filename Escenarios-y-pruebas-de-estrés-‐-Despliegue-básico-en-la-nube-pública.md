@@ -26,7 +26,8 @@ Testea la capa web de la aplicación la API en sí, esta ruta se encuentra en el
 
 * Criterios de aceptación:
 1. Se espera que sea posible realizar al menos 10 peticiones en un periodo de 30 segundos.
-2. El tiempo de respuesta de una petición no debe ser superior a 600 milisegundos.  
+2. El tiempo de respuesta de una petición no debe ser superior a 600 milisegundos.
+3. Se espera un porcentaje de fallos de 0%  
  
 * Datos de prueba: Se va a cargar un archivo de video de 50mb en cada petición. 
 
@@ -42,13 +43,14 @@ Testea la capa de autenticación.
 
 * Criterios de aceptación: 
 1. Se espera poder autenticar un mínimo de 100 usuarios en un periodo de 60 segundos. 
-2. El tiempo de respuesta de una petición no debe ser superior a 300 milisegundos.  
+2. El tiempo de respuesta de una petición no debe ser superior a 300 milisegundos.
+3. Se espera un porcentaje de fallos de 0%  
 
 * Datos de prueba: Usuario previamente creado en la aplicación utilizando la función de signup. 
 
 * Iteraciones: 1 iteración. 
 
-## Formato de resultados 
+## Resultados:
 
 **Se tiene un servidor NFS para alojar los archivos, un servidor con la Api desplegada, un servidor de Redis, un servidor con celery para el VideoConverter y finalmente un servidor de base de datos con el componente CloudSQLPostgres, que para la realización de pruebas se reemplazaba por un servidor con el componente de PostgresDB. Cada instancia se encuentra en la región de us-west. 
 El tipo de máquina para la instancia de CloudSQL es:**
@@ -72,24 +74,51 @@ Sistemas de terceros o externos requeridos:
 * JMeter
 
 _Iniciar sesión_ 
-| Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|
-| ------------- | ------------- |------------- | ------------- |------------- |
-| Iteración 1| 81   |60 |269   |300 |
-||Criterio se cumple: **No**|||Criterio se cumple: **Si**||
+
+| Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
+| ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
+| Iteración 1| 81   |60 |269   |300 |0|0|
+||Criterio se cumple: **No**||Criterio se cumple: **Si**||Criterio se cumple: **Si**||
 
 _Resultado No exitoso_
 
+_Subir video_ 
+| Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
+| ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
+| Iteración 1| 54   |30 |791  |600 |0|0|
+||Criterio se cumple: **No**||Criterio se cumple: **No**||Criterio se cumple: **Si**||
+
+_Resultado No exitoso_## 
+
+## Análisis de resultados:
+### Inicio de sesión
+#### Gráfica de tiempo de respuesta
 ![ms_login](https://github.com/caromerom1/VideoConverter/assets/124009521/69949e6f-7775-4304-9945-c9e7d5900849)
 
-Se puede observar como el promedio de respuesta por cada petición ronda los 270 milisegundos. 
-_Subir video_ 
-| Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|
-| ------------- | ------------- |------------- | ------------- |------------- |
-| Iteración 1| 54   |30 |791  |600 |
-||Criterio se cumple: **No**|||Criterio se cumple: **No**||
+* Se puede observar como el promedio de respuesta por cada petición ronda los 270 milisegundos. Es un tiempo constante que nos permite asegurarnos de que  la aplicación está funcionando correctamente y no tiene tiempos de espera fuera de lo común.
+* El tiempo de respuesta no es el esperado debido a que el software de pruebas JMeter se ejecuta en una máquina local en Colombia y los servidores de GCP se encuentran en la región us-west. La distancia física afecta la latencia, el troughput y el porcentaje de errores.
+* El máximo tiempo de respuesta fue de 330 milisegundos un 10% más de lo esperado, pero en general el sistema se comportó dentro de lo establecido.
+* No se lograron procesar las 100 solicitudes en un minuto, con un incremente aproximado de 21 segundos, por lo que hay margen de mejora a futuro para poder procesar las solicitudes establecidas.
+* El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de autenticación funciona sin ningún problema.
+* Si ejecutamos el JMeter en una máquina virtual en GCP usando us-west como zona configurada podemos obtener mejores resultados en latencia y podríamos configurar más hilos en las pruebas.
 
-_Resultado No exitoso_
+
+### Cargar un video
+#### Gráfica de tiempo de respuesta
+![ms_video](https://github.com/caromerom1/VideoConverter/assets/124009521/84356a3a-5f70-4e50-8588-d19f3d1ca39d)
+
+* Se puede observar como el promedio de respuesta por cada petición ronda los 800 milisegundos. Es un tiempo constante que nos permite asegurarnos de que  la aplicación está funcionando correctamente y no tiene tiempos de espera fuera de lo común.
+* No se alcanzó el tiempo de respuesta esperado por 191 milisegundos, lo que nos permite concluir de que estando el JMeter funcionando desde un servidor en la nube en la misma región de los demás, podría ser posible alcanzar la meta.
+* El porcentaje de errores ha sido 0, en este caso ha sido exitoso el criterio de aceptación, pero la distancia física pudo haber influido también para que el token de acceso venciera debido a la latencia alta y como consecuencia algunas peticiones fallaran.
+* El procesamiento de las 10 solicitudes no alcanzaron a procesarse en 30 segundos, por el contrario se incrementó un 70% de lo esperado. Se tendrá que evaluar los tiempos de respuesta con una herramienta de medición en la nube para aterrizar la meta esperada.
 
 ## Herramientas para la prueba: 
 
 * Jmeter: Permite simular un gran número de usuarios virtuales que envían solicitudes al servidor para evaluar cómo maneja la aplicación la carga. 
+
+## Conclusiones
+* Distribuir el sistema en diferentes instancias mejora la escalabilidad del software dado que si se requiere modificar o cambiar una funcionalidad no implica cambiar toda la solución.
+* Ejecutar la herramienta de prueba JMeter en una máquina local, puede aumentar la latencia al evaluar endpoints que se encuentran en servidores de GCP debido que la distancia física retrasa la transferencia de datos.
+* Los dos escenarios clave han tenido un porcentaje de fallo del 0% lo que indica que la migración fue un éxito y la aplicación funciona correctamente en la nube.
+* Ningún criterio de aceptación referido a las peticiones realizadas dadas un tiempo tuvo éxito. Se debe evaluar cuál es el comportamiento con el JMeter funcionando desde una máquina de GCP en la región us-west.
+* El tiempo de respuesta de las peticiones en ambos escenarios clave fue constante, lo que indica que la aplicación está funcionando de manera correcta sin tiempos de espera fuera de lo común.
