@@ -10,11 +10,9 @@ En esta vista podemos validar la distribución de la aplicación, para el caso p
 
 ![Vista Despliegue](https://github.com/caromerom1/VideoConverter/assets/123770672/21f7c953-6870-4b9c-bbae-1fd47a383a59)
 
-
-
 ## Vista de información
 
-A continuación se muestra a alto nivel el manejo de la información y la data de la aplicación, en esta se puede evidenciar que la aplicación hace uso de dos bases de datos, una CloudSQLPostgres, en la cual se almacena toda la información relacionada con los usuarios, los videos y las conversiones realizadas. Por otro lado, se encuentra una RedisDB, en la cual se almacena el estado de las tareas de conversión. Esta modularización permite favorecer seguridad y escalabilidad. Adicionalmente, se presenta un bucket de GCP, en el cual se almacenan los videos que se suben y convierten.
+A continuación se muestra a alto nivel el manejo de la información y la data de la aplicación, en esta se puede evidenciar que la aplicación hace uso de dos bases de datos, una CloudSQLPostgres, en la cual se almacena toda la información relacionada con los usuarios, los videos y las conversiones realizadas. Por otro lado, se encuentra una RedisDB, en la cual se almacena el estado de las tareas de conversión. Esta modularización permite favorecer seguridad y escalabilidad. Adicionalmente, se presenta un bucket de GCP, en el cual se almacenan los videos que se suben y convierten. Por último, se presente un Auto Scaling Group el cual se encarga de crear y eliminar entre 1 y 3 instancias de la API y un load balancer encargado de distribuir las peticiones entre las VMs del Auto Scaling Group.
 
 ![Vista-información](https://github.com/caromerom1/VideoConverter/assets/124220935/b3fe39cf-70ed-4f86-a2fc-e787daaa2d19)
 
