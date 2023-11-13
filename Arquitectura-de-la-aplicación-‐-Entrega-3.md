@@ -23,5 +23,4 @@ A continuación se muestra a alto nivel el manejo de la información y la data d
 ## Vista de concurrencia
 En esta vista de concurrencia podemos evaluar la coordinación y ejecución simultánea de las tareas del VideoConverter. Por otro lado, esto facilita la escalabilidad a la hora de implementar esta aplicación en la nube.
 
-![Vista Concurrencia](https://github.com/caromerom1/VideoConverter/assets/123770672/82ad9561-b4c5-4b6b-a123-0b378f961a6f)
-
+![Vista Despliegue (1)](https://github.com/caromerom1/VideoConverter/assets/123770672/30ed9b1e-115e-473c-800b-1308d82fa915)
