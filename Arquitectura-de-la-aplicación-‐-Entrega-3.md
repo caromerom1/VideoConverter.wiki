@@ -2,7 +2,7 @@
 
 En esta vista se puede ver a alto nivel se puede ver las características principales del VideoConverter, en la cual se puede ver las funciones principales de este. Por otro lado, podemos evidenciar la arquitectura a un alto nivel de la misma. Adicionalmente, se puede evidenciar la conexión y la comunicación entre los componentes de esta aplicación.
 
-![Vista-Funcional](https://github.com/caromerom1/VideoConverter/assets/124220935/c7598705-96d4-4302-8675-8100b3d46064)
+![Vista Funcional](https://github.com/caromerom1/VideoConverter/assets/123770672/8789ebc5-0e0b-4334-862c-5614f083a334)
 
 
 ## Vista de despliegue
