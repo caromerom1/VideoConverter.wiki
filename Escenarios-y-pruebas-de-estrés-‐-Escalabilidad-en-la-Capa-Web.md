@@ -95,9 +95,17 @@ _Resultado _##
 ### Inicio de sesión
 #### Gráfica de tiempo de respuesta
 
+![image (3)](https://github.com/caromerom1/VideoConverter/assets/124220935/c8bb8464-01b8-41f3-9cf8-3d6c86974aad)
+
+* Se puede observar que los tiempos de respuesta para el inicio de sesión inicialmente de 340 ms, posteriormente, cuando entran las nuevas instancias de ejecución, este se reduce a menos de 300 ms.
+* El tiempo de respuesta no es el esperado debido a que el software de pruebas JMeter se ejecuta en una máquina local en Colombia y los servidores de GCP se encuentran en la región us-west. La distancia física afecta la latencia, el troughput y el porcentaje de errores.
+* El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de autenticación funciona sin ningún problema.
+
 
 ### Cargar un video
 #### Gráfica de tiempo de respuesta
+
+
 
 ## Herramientas para la prueba: 
 
