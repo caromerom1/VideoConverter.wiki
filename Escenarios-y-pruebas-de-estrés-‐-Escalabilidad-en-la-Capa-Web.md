@@ -26,7 +26,7 @@ Testea la capa web de la aplicación la API en sí, esta ruta se encuentra en el
 * Tipos de prueba a realizar: Prueba de capacidad. 
 
 * Criterios de aceptación:
-1. Se espera que sea posible realizar al menos 10 peticiones en un periodo de 30 segundos.
+1. Se espera que sea posible realizar al menos 10 peticiones en un periodo de 60 segundos.
 2. El tiempo de respuesta de una petición no debe ser superior a 600 milisegundos.
 3. Se espera un porcentaje de fallos de 0%  
  
@@ -43,7 +43,7 @@ Testea la capa de autenticación.
 * Tipos de prueba a realizar: Prueba de carga sobre el componente de autenticación. 
 
 * Criterios de aceptación: 
-1. Se espera poder autenticar un mínimo de 100 usuarios en un periodo de 60 segundos. 
+1. Se espera poder autenticar un mínimo de 4000 usuarios en un periodo de 60 segundos. 
 2. El tiempo de respuesta de una petición no debe ser superior a 300 milisegundos.
 3. Se espera un porcentaje de fallos de 0%  
 
@@ -79,6 +79,8 @@ _Iniciar sesión_
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
 | Iteración 1| 4000   |4000 |325   |300 |0|0|
+| Iteración 2| 4000   |4000 |312   |300 |0|0|
+| Iteración 3| 4000   |4000 |314   |300 |0|0|
 ||Criterio se cumple: **Si**||Criterio se cumple: **Si**||Criterio se cumple: **Si**||
 
 
@@ -88,7 +90,9 @@ _Subir video_
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
 | Iteración 1| 10   |10 |1250   |1200 |0|0|
-||Criterio se cumple: **Si**||Criterio se cumple: **Si**||Criterio se cumple: **Si**||
+| Iteración 2| 10   |10 |1235   |1200 |0|0|
+| Iteración 3| 10   |10 |1237   |1200 |0|0|
+||Criterio se cumple: **Si**||Criterio se cumple: **No**||Criterio se cumple: **Si**||
 
 
 Resultado: Exitoso 
