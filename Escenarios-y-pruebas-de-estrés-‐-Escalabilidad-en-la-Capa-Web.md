@@ -90,9 +90,9 @@ _Subir video_
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
 | Iteración 1| 10   |10 |1250   |1200 |0|0|
-| Iteración 2| 10   |10 |1235   |1200 |0|0|
+| Iteración 2| 10   |10 |1235   |1200 |0.05|0|
 | Iteración 3| 10   |10 |1237   |1200 |0|0|
-||Criterio se cumple: **Si**||Criterio se cumple: **No**||Criterio se cumple: **Si**||
+||Criterio se cumple: **Si**||Criterio se cumple: **No**||Criterio se cumple: **No**||
 
 
 Resultado: Exitoso 
