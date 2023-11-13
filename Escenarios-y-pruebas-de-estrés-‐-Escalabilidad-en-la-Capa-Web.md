@@ -105,7 +105,11 @@ _Resultado _##
 ### Cargar un video
 #### Gráfica de tiempo de respuesta
 
+![image](https://github.com/caromerom1/VideoConverter/assets/124220935/03c5ab71-87a9-44ff-8cfa-44b306e4a1ad)
 
+* Se puede observar que los tiempos de respuesta para el cargue de un video fu fluctuante, mas, sin embargo, tiene uma media de 1250 ms, en esta gráfica, se puede ver claramente que el tiempo de respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
+* El tiempo de respuesta no es el esperado debido a que el software de pruebas JMeter se ejecuta en una máquina local en Colombia y los servidores de GCP se encuentran en la región us-west. La distancia física afecta la latencia, el troughput y el porcentaje de errores.
+* El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de autenticación funciona sin ningún problema.
 
 ## Herramientas para la prueba: 
 
