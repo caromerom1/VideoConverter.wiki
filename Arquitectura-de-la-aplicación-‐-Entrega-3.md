@@ -6,7 +6,7 @@ En esta vista se puede ver a alto nivel se puede ver las características princi
 
 ## Vista de despliegue
 
-En esta vista podemos validar la distribución de la aplicación, para el caso puntual de VideoConverter, esta se va a distribuir en 4 VMs de compute engine y una instancia de base de datos de Cloud SQL de postgres. En esta vista se puede evidenciar la topología de los contenedores implementados, facilitando el despliegue e implementación, por otro lado, la modularización de la aplicación permite mejorar la seguridad.
+En esta vista podemos validar la distribución de la aplicación, para el caso puntual de VideoConverter, esta se va a distribuir en 3 VMs de compute engine, una instancia de base de datos de Cloud SQL de postgres, un Auto Scaling Group encargado de crear y borrar entre 1 y 3 VMs de compute engine encargadas de ejecutar la API y un load balancer encargado de distribuir las peticiones a las máquinas pertenecientes al grupo de autoscaling. En esta vista se puede evidenciar la topología de los contenedores implementados, facilitando el despliegue e implementación.
 
 ![Vista Despliegue](https://github.com/caromerom1/VideoConverter/assets/123770672/21f7c953-6870-4b9c-bbae-1fd47a383a59)
 
@@ -22,4 +22,4 @@ A continuación se muestra a alto nivel el manejo de la información y la data d
 ## Vista de concurrencia
 En esta vista de concurrencia podemos evaluar la coordinación y ejecución simultánea de las tareas del VideoConverter. Por otro lado, esto facilita la escalabilidad a la hora de implementar esta aplicación en la nube.
 
-![Vista Despliegue (1)](https://github.com/caromerom1/VideoConverter/assets/123770672/30ed9b1e-115e-473c-800b-1308d82fa915)
+![Vista Concurrencia](https://github.com/caromerom1/VideoConverter/assets/123770672/30ed9b1e-115e-473c-800b-1308d82fa915)
