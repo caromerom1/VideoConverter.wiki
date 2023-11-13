@@ -16,3 +16,6 @@
 
 * [Video sustentación](https://github.com/caromerom1/VideoConverter/wiki/Video-sustentaci%C3%B3n-%E2%80%90-Despliegue-B%C3%A1sico-en-la-nube-p%C3%BAblica)
 
+# Escalabilidad en la Capa Web
+
+* [Escenarios y pruebas de estrés](https://github.com/caromerom1/VideoConverter/wiki/Escenarios-y-pruebas-de-estr%C3%A9s-%E2%80%90-Escalabilidad-en-la-Capa-Web)
