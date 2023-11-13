@@ -78,16 +78,15 @@ _Iniciar sesión_
 
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
-| Iteración 1|    | |  | |||
-||Criterio se cumple: ****||Criterio se cumple: ****||Criterio se cumple: ****||
-
+| Iteración 1| 4000   |4000 |325   |300 |0|0|
+||Criterio se cumple: **No**||Criterio se cumple: **Si**||Criterio se cumple: **Si**||
 _Resultado _
 
 _Subir video_ 
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
-| Iteración 1|   | |  ||||
-||Criterio se cumple: ****||Criterio se cumple: ****||Criterio se cumple: ****||
+| Iteración 1| 10   |10 |1250   |1200 |0|0|
+||Criterio se cumple: **No**||Criterio se cumple: **Si**||Criterio se cumple: **Si**||
 
 _Resultado _## 
 
