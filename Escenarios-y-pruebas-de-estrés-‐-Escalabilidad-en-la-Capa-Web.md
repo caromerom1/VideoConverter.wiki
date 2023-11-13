@@ -1,0 +1,106 @@
+# Análisis de capacidad de convertidor. 
+## Infraestructura actual y esperada: 
+En esta tercera 
+semana la aplicación está corriendo en la nube, en 5 instancias de GCP. Se tiene un servidor NFS para alojar los archivos, un servidor con la Api desplegada, un servidor de Redis, un servidor con celery para el VideoConverter y finalmente un servidor de base de datos con el componente CloudSQLPostgres, que para la realización de pruebas se reemplazaba por un servidor con el componente de PostgresDB. Cada instancia se encuentra en la región de us-west. El tipo de máquina para la instancia de CloudSQL es e2-smalll con especificaciones de 3.75 GB de memoria ram, 10GB de almacenamiento en SSD y 1 procesador virtual (vCPUs). Las especificaciones de las instancias para el resto de componentes son configuración E2, tipo de máquina e2-small con 2 procesadores virtuales (vCPUs), 1 core y 2 gb de memoria ram, la capacidad del disco es de 20GB, el sistema operativo es Ubunto versión 20.04. Se configuró un balanceador de carga de GCP y adicionalmente buckets utilizando el servicio de cloud storage. Adicionalmente se configuró un healthcheck para comprobar el estado del balanceador de carga.
+
+Se espera que el entorno de pruebas sea en una máquina virtual que esté en la nube corriendo diferentes contenedores, entre otros el de la API en sí misma. Por el mismo hecho de que la infraestructura y la solución tecnológica de despliegue va a cambiar, es que se tiene este documento de análisis de capacidad para seguir una ruta de escenario de pruebas para los diferentes escenarios que se vayan a implementar. El objetivo es poder determinar la capacidad de la aplicación de conversión de archivos, en términos de lanzamiento de peticiones, usuarios en simultáneo utilizando la aplicación entre otras. En resumen, dada una infraestructura X cual será la capacidad de la misma. 
+
+## Escenarios clave: 
+
+Escenarios en los que se harán pruebas de carga. En lo posible se tratara de mantener estos dos escenarios durante todo el curso, pero puede que algunos criterios cambien a través del tiempo en base a la experiencia que vayamos adquiriendo en el uso de las tecnologias.
+
+Rutas críticas de los usuarios en la aplicación (servicios que generan más valor al usuario): 
+
+* **Subir un video** 
+
+* **Iniciar sesión**
+
+Estos escenarios no se van a testear como un escenario en conjunto, ambos se testearán de manera aislada. 
+
+### Subir Video
+
+Testea la capa web de la aplicación la API en sí, esta ruta se encuentra en el endpoint POST **api/tasks**. 
+
+* Descripción general: Se evaluará por medio de la tecnología Jmeter cuantas peticiones puede recibir el endpoint dado un intervalo de tiempo. Se va a simular cuantos usuarios concurrentes puede soportar el sistema. 
+
+* Tipos de prueba a realizar: Prueba de capacidad. 
+
+* Criterios de aceptación:
+1. Se espera que sea posible realizar al menos 10 peticiones en un periodo de 30 segundos.
+2. El tiempo de respuesta de una petición no debe ser superior a 600 milisegundos.
+3. Se espera un porcentaje de fallos de 0%  
+ 
+* Datos de prueba: Se va a cargar un archivo de video de 50mb en cada petición. 
+
+* Iteraciones: 1 iteración. 
+
+### Iniciar sesión.
+
+Testea la capa de autenticación.
+
+* Descripción general: Se va a determinar cuántos usuarios se pueden autenticar dado un intervalo de tiempo específico, se va a simular cuantos usuarios concurrentes puede soportar el sistema. 
+
+* Tipos de prueba a realizar: Prueba de carga sobre el componente de autenticación. 
+
+* Criterios de aceptación: 
+1. Se espera poder autenticar un mínimo de 100 usuarios en un periodo de 60 segundos. 
+2. El tiempo de respuesta de una petición no debe ser superior a 300 milisegundos.
+3. Se espera un porcentaje de fallos de 0%  
+
+* Datos de prueba: Usuario previamente creado en la aplicación utilizando la función de signup. 
+
+* Iteraciones: 1 iteración. 
+
+## Resultados:
+
+**Se tiene un servidor NFS para alojar los archivos, un servidor con la Api desplegada, un servidor de Redis, un servidor con celery para el VideoConverter y finalmente un servidor de base de datos con el componente CloudSQLPostgres, que para la realización de pruebas se reemplazaba por un servidor con el componente de PostgresDB. Cada instancia se encuentra en la región de us-west. Ahora se integró un balanceador de carga con un healthcheck que se encuentra comprobando el estado del balanceador. Adicionalmente, los buckets de cloud storage se encuentran integrados a la aplicación.
+El tipo de máquina para la instancia de CloudSQL es:**
+- e2-smalll
+- 3.75 GB de memoria ram
+- 10GB de almacenamiento en SSD
+- 1 procesador virtual (vCPUs).
+
+Las especificaciones de las instancias para el resto de componentes son configuración:
+- E2 
+- tipo de máquina e2-small 
+- 2 procesadores virtuales (vCPUs) 
+- 1 core 
+- 2 gb de memoria ram 
+- Capacidad del disco es de 20GB
+- Sistema operativo es Ubuntu versión 20.04.**
+
+[Descripción de la arquitectura del sistema (a nivel de aplicación y a nivel de infraestructura).
+
+Sistemas de terceros o externos requeridos:
+* JMeter
+
+_Iniciar sesión_ 
+
+| Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
+| ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
+| Iteración 1|    | |  | |||
+||Criterio se cumple: ****||Criterio se cumple: ****||Criterio se cumple: ****||
+
+_Resultado _
+
+_Subir video_ 
+| Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
+| ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
+| Iteración 1|   | |  ||||
+||Criterio se cumple: ****||Criterio se cumple: ****||Criterio se cumple: ****||
+
+_Resultado _## 
+
+## Análisis de resultados:
+### Inicio de sesión
+#### Gráfica de tiempo de respuesta
+
+
+### Cargar un video
+#### Gráfica de tiempo de respuesta
+
+## Herramientas para la prueba: 
+
+* Jmeter: Permite simular un gran número de usuarios virtuales que envían solicitudes al servidor para evaluar cómo maneja la aplicación la carga. 
+
+## Conclusiones
