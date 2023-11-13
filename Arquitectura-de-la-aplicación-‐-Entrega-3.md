@@ -9,7 +9,8 @@ En esta vista se puede ver a alto nivel se puede ver las características princi
 
 En esta vista podemos validar la distribución de la aplicación, para el caso puntual de VideoConverter, esta se va a distribuir en 4 VMs de compute engine y una instancia de base de datos de Cloud SQL de postgres. En esta vista se puede evidenciar la topología de los contenedores implementados, facilitando el despliegue e implementación, por otro lado, la modularización de la aplicación permite mejorar la seguridad.
 
-![Vista-despliegue](https://github.com/caromerom1/VideoConverter/assets/124220935/b35f850c-81e4-46f3-a34d-8da7ff10cd1a)
+![Vista Despliegue](https://github.com/caromerom1/VideoConverter/assets/123770672/21f7c953-6870-4b9c-bbae-1fd47a383a59)
+
 
 
 ## Vista de información
