@@ -26,4 +26,6 @@
 
 # Escalabilidad en el Backend
 
+* [Arquitectura de la aplicación](https://github.com/caromerom1/VideoConverter/wiki/Arquitectura-de-la-aplicaci%C3%B3n-%E2%80%90-Entrega-4)
+
 * [Video sustentación](https://github.com/caromerom1/VideoConverter/wiki/Video-sustentaci%C3%B3n-entrega-4)
