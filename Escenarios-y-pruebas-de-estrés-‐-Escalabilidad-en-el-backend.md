@@ -111,14 +111,14 @@ Resultado: Exitoso
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/5560088e-e331-40ab-b3bd-6d3aff894b8b)
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/399d6e55-ba9b-4690-84ab-a615bfc573d8)
 
-* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene uma media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo dé respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
+* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene una media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo dé respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
 * El tiempo de respuesta es el esperado, según los criterios de aceptación planteados.
 * El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de subida de video funciona sin ningún problema.
 
 
 ## Conclusiones
 * La creación de un balanceador de carga, y la implementación de la auto-escalabilidad, permite aumentar la disponibilidad de la aplicación, favoreciendo la mejora de tiempos de respuesta, ya que al aumentar automáticamente la capacidad de cómputo, se puede tener tiempos promedio similares en la respuesta.
-* La implementación del servicio de Pub/Sub de GCP permite mejorar los tiempso de respuesta si se comparan con los de la entrega anterior, permitiendo cumplir satisfactoriamente los criterios de aceptación.
-* Teniendo en cuenta la prueba del cargue de video de la entrega anterior, podemos ver que se aumenta el tiempo de respuesta, pero se deve tener en consideración que el video que se eligió para esta entrega es considerablemente más pesado que el de la entrega anterior, lo que significa un poco más de esfuerzo para la API.
+* La implementación del servicio de Pub/Sub de GCP permite mejorar los tiempos de respuesta si se comparan con los de la entrega anterior, permitiendo cumplir satisfactoriamente los criterios de aceptación.
+* Teniendo en cuenta la prueba del cargue de video de la entrega anterior, podemos ver que se aumenta el tiempo de respuesta, pero se debe tener en consideración que el video que se eligió para esta entrega es considerablemente más pesado que el de la entrega anterior, lo que significa un poco más de esfuerzo para la API.
 * Ejecutar la herramienta de prueba JMeter en una máquina local, puede aumentar la latencia al evaluar endpoints que se encuentran en servidores de GCP debido a que la distancia física retrasa la transferencia de datos.
-* Los tiempos de respuesta de las peticiones en ambos escenarios clave fue constante, lo que indica que la aplicación está funcionando de manera correcta sin tiempos de espera fuera de lo común implementando las tecnologías de los buckets y auto-scaling
+* Los tiempos de respuesta de las peticiones en ambos escenarios clave fueron constantes, lo que indica que la aplicación está funcionando de manera correcta sin tiempos de espera fuera de lo común, implementando las tecnologías de almacenamiento en buckets, el servicio de Pub/Sub, grupos de auto-scaling y el balanceo de cargas. 
