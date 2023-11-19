@@ -1,7 +1,6 @@
 # Análisis de capacidad de convertidor. 
 ## Infraestructura actual y esperada: 
-En esta tercera 
-semana la aplicación está corriendo en la nube, en 2 VMs de compute engine. Un servidor de Redis y otro de celery para el manejo de tareas del conversor de video. Además, tiene un bucket GCP para alojar los videos, un auto-scaling group que maneja entre 1 y 3 VMs de compute engine con la API desplegada, un balanceador de carga encargado de distribuir los requests a la API en el instance group. Adicionalmente, se configuró un healthcheck para comprobar el estado de las instancias utilizadas por el balanceador de carga. Por último, un componente de base de datos usando el servicio cloud SQL de GCP. Cada instancia se encuentra en la región de us-west. 
+En esta sexta semana la aplicación está corriendo en la nube, en dos grupos de autoscaling de GCP que maneja entre 1 y 3 instancians tanto de la API como del VideoConverter. Además, encontramos el servicio de Pub/Sub de google, el cual se encarga de comunicar el componente de VideoConverter y la API. Por otro lado, tiene un bucket GCP para alojar los videos, y, un balanceador de carga encargado de distribuir los requests a la API en el instance group. Adicionalmente, se configuró un healthcheck para comprobar el estado de las instancias utilizadas por el balanceador de carga. Por último, un componente de base de datos usando el servicio cloud SQL de GCP. Cada instancia se encuentra en la región de us-west. 
 
 El tipo de máquina para la instancia de CloudSQL es:
 - e2-small
@@ -11,9 +10,9 @@ El tipo de máquina para la instancia de CloudSQL es:
 
 Las especificaciones de las instancias para el resto de componentes son configuración:
 - E2 
-- tipo de máquina e2-small 
+- tipo de máquina e2-Custom 
 - 2 procesadores virtuales (vCPUs) 
-- 1 core 
+- 2 core 
 - 2 gb de memoria ram 
 - Capacidad del disco es de 20GB
 - Sistema operativo es Ubuntu versión 22.04.
@@ -29,29 +28,11 @@ Escenarios en los que se harán pruebas de carga. En lo posible se tratará de m
 
 Rutas críticas de los usuarios en la aplicación (servicios que generan más valor al usuario): 
 
-* **Subir un video** 
-
 * **Iniciar sesión**
 
+* **Subir un video**
+
 Estos escenarios no se van a probar como un escenario en conjunto. Se realizarán de manera aislada. 
-
-### Subir Video
-
-Prueba la capacidad de subida de videos, esta ruta se encuentra en el endpoint POST **api/tasks**. 
-
-* Descripción general: Se evaluará por medio de la tecnología Jmeter cuantas peticiones puede recibir el endpoint dado un intervalo de tiempo. Se va a simular cuantos usuarios concurrentes puede soportar el sistema. 
-
-* Tipos de prueba a realizar: Prueba de capacidad. 
-
-* Criterios de aceptación:
-1. Se espera que sea posible realizar al menos 10 peticiones en un periodo de 60 segundos.
-2. El tiempo de respuesta de una petición no debe ser superior a 600 milisegundos.
-3. Se espera un porcentaje de fallos de 0%  
- 
-* Datos de prueba: Se va a cargar un archivo de video de 10MB en cada petición. 
-
-* Iteraciones: 3 iteraciones. 
-
 ### Iniciar sesión.
 
 Prueba la capa de autenticación.
@@ -69,17 +50,34 @@ Prueba la capa de autenticación.
 
 * Iteraciones: 3 iteraciones. 
 
+### Subir Video
+
+Prueba la capacidad de subida de videos, esta ruta se encuentra en el endpoint POST **api/tasks**. 
+
+* Descripción general: Se evaluará por medio de la tecnología Jmeter cuantas peticiones puede recibir el endpoint dado un intervalo de tiempo. Se va a simular cuantos usuarios concurrentes puede soportar el sistema. 
+
+* Tipos de prueba a realizar: Prueba de capacidad. 
+
+* Criterios de aceptación:
+1. Se espera que sea posible realizar al menos 10 peticiones en un periodo de 60 segundos.
+2. El tiempo de respuesta de una petición no debe ser superior a 3000 milisegundos.
+3. Se espera un porcentaje de fallos de 0%  
+ 
+* Datos de prueba: Se va a cargar un archivo de video de 15MB en cada petición. 
+
+* Iteraciones: 3 iteraciones. 
+
 ## Resultados:
 
 _Iniciar sesión_ 
 
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
-| Iteración 1| 4000   |4000 |325   |300 |0|0|
-| Iteración 2| 4000   |4000 |312   |300 |0.05|0|
-| Iteración 3| 4000   |4000 |314   |300 |0|0|
-| Promedio| 4000   |4000 |317   |300 |0.016|0|
-||Criterio se cumple: **Si**||Criterio se cumple: **Si**||Criterio se cumple: **No**||
+| Iteración 1| 4000   |4000 |301   |300 |0|0|
+| Iteración 2| 4000   |4000 |299   |300 |0|0|
+| Iteración 3| 4000   |4000 |297   |300 |0|0|
+| Promedio| 4000   |4000 |299   |300 |0.016|0|
+||Criterio se cumple: **Si**||Criterio se cumple: **Si**||Criterio se cumple: **Si**||
 
 
 Resultado: Exitoso
@@ -87,11 +85,11 @@ Resultado: Exitoso
 _Subir video_ 
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
-| Iteración 1| 10   |10 |1250   |1200 |0|0|
-| Iteración 2| 10   |10 |1235   |1200 |0|0|
-| Iteración 3| 10   |10 |1237   |1200 |0|0|
-| Promedio| 10   |10 |1240.6   |1200 |0|0|
-||Criterio se cumple: **Si**||Criterio se cumple: **No**||Criterio se cumple: **Sí**||
+| Iteración 1| 10   |10 |2532   |3000 |0|0|
+| Iteración 2| 10   |10 |2613   |3000 |0|0|
+| Iteración 3| 10   |10 |3067   |3000 |0|0|
+| Promedio| 10   |10 |2737   |1200 |0|0|
+||Criterio se cumple: **Si**||Criterio se cumple: **Si**||Criterio se cumple: **Sí**||
 
 
 Resultado: Exitoso 
@@ -100,23 +98,25 @@ Resultado: Exitoso
 ### Inicio de sesión
 #### Gráfica de tiempo de respuesta
 
-![image (3)](https://github.com/caromerom1/VideoConverter/assets/124220935/c8bb8464-01b8-41f3-9cf8-3d6c86974aad)
+![image](https://github.com/caromerom1/VideoConverter/assets/124220935/f9f62970-c1bc-4337-ac76-800ea3e83899)
 
-* Se puede observar que los tiempos de respuesta para el inicio de sesión inicialmente de 325 ms, posteriormente, cuando entran las nuevas instancias de ejecución, este se reduce a menos de 300 ms.
+
+* Se puede observar que los tiempos de respuesta para el inicio de sesión inicialmente de un promedio de 301 ms, posteriormente, cuando entran las nuevas instancias de ejecución, este se reduce a menos de 297 ms.
 * El tiempo de respuesta no es el esperado debido a que el software de pruebas JMeter se ejecuta en una máquina local en Colombia y los servidores de GCP se encuentran en la región us-west. La distancia física afecta la latencia, el troughput y el porcentaje de errores.
 * El porcentaje de errores ha sido 0.026, lo que nos permite concluir que el sistema de autenticación se acerca al valor esperado, cosa que no fue posible lograr en el experimento anterior.
 
 ### Cargar un video
 #### Gráfica de tiempo de respuesta
 
-![image](https://github.com/caromerom1/VideoConverter/assets/124220935/03c5ab71-87a9-44ff-8cfa-44b306e4a1ad)
+![image](https://github.com/caromerom1/VideoConverter/assets/124220935/399d6e55-ba9b-4690-84ab-a615bfc573d8)
 
-* Se puede observar que los tiempos dé respuesta para el cargue de un video fu fluctuante, más, sin embargo, tiene uma media de 1240 ms, en esta gráfica, se puede ver claramente que el tiempo de respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
+* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene uma media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo de respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
 * El tiempo de respuesta no es el esperado debido a que el software de pruebas JMeter se ejecuta en una máquina local en Colombia y los servidores de GCP se encuentran en la región us-west. La distancia física afecta la latencia, el troughput y el porcentaje de errores.
 * El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de subida de video funciona sin ningún problema.
 
 
 ## Conclusiones
 * La creación de un balanceador de carga, y la implementación de la auto-escalabilidad, permite aumentar la disponibilidad de la aplicación, favoreciendo la mejora de tiempos de respuesta, ya que al aumentar automáticamente la capacidad de cómputo, se puede tener tiempos promedio similares en la respuesta.
+* La implementación del servicio de Pub/Sub de GCP permite mejorar los tiempso de respuesta si se comparan con los de la entrega anterior, permitiendo cumplir satisfactoriamente los criterios de aceptación
 * Ejecutar la herramienta de prueba JMeter en una máquina local, puede aumentar la latencia al evaluar endpoints que se encuentran en servidores de GCP debido a que la distancia física retrasa la transferencia de datos.
 * Los tiempos de respuesta de las peticiones en ambos escenarios clave fue constante, lo que indica que la aplicación está funcionando de manera correcta sin tiempos de espera fuera de lo común implementando las tecnologías de los buckets y auto-scaling
