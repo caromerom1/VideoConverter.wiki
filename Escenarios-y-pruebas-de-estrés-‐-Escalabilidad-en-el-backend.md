@@ -98,6 +98,7 @@ Resultado: Exitoso
 ### Inicio de sesión
 #### Gráfica de tiempo de respuesta
 
+![image](https://github.com/caromerom1/VideoConverter/assets/124220935/8263da8a-0893-4294-9ced-42c14cfe6b76)
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/f9f62970-c1bc-4337-ac76-800ea3e83899)
 
 
@@ -108,6 +109,7 @@ Resultado: Exitoso
 ### Cargar un video
 #### Gráfica de tiempo de respuesta
 
+![image](https://github.com/caromerom1/VideoConverter/assets/124220935/5560088e-e331-40ab-b3bd-6d3aff894b8b)
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/399d6e55-ba9b-4690-84ab-a615bfc573d8)
 
 * Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene uma media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo de respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
