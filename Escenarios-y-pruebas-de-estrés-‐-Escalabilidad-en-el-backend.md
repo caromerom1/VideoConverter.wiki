@@ -1,6 +1,6 @@
 # Análisis de capacidad de convertidor. 
 ## Infraestructura actual y esperada: 
-En esta sexta semana la aplicación está corriendo en la nube, en dos grupos de autoscaling de GCP que maneja entre 1 y 3 instancians tanto de la API como del VideoConverter. Además, encontramos el servicio de Pub/Sub de google, el cual se encarga de comunicar el componente de VideoConverter y la API. Por otro lado, tiene un bucket GCP para alojar los videos, y, un balanceador de carga encargado de distribuir los requests a la API en el instance group. Adicionalmente, se configuró un healthcheck para comprobar el estado de las instancias utilizadas por el balanceador de carga. Por último, un componente de base de datos usando el servicio cloud SQL de GCP. Cada instancia se encuentra en la región de us-west. 
+En esta sexta semana la aplicación está corriendo en la nube, en dos grupos de autoscaling (API y VideoConverter) de GCP que maneja entre 1 y 3 instancias cada uno. Además, encontramos el servicio de Pub/Sub de google, el cual se encarga de comunicar el componente de VideoConverter y la API. Por otro lado, tiene un bucket GCP para alojar los videos, y un balanceador de carga encargado de distribuir los requests a la API en el instance group. Adicionalmente, se configuró un healthcheck para comprobar el estado de las instancias utilizadas por el balanceador de carga. Por último, un componente de base de datos usando el servicio cloud SQL de GCP. Cada instancia se encuentra en la región de us-west. 
 
 El tipo de máquina para la instancia de CloudSQL es:
 - Sandbox
@@ -9,10 +9,9 @@ El tipo de máquina para la instancia de CloudSQL es:
 - 1 procesador virtual (vCPUs).
 
 Las especificaciones de las instancias para el resto de componentes son configuración:
-- E2 
-- tipo de máquina e2-Custom 
-- 2 procesadores virtuales (vCPUs) 
-- 2 core 
+- e2 
+- Tipo de máquina e2-Custom 
+- 2 procesadores virtuales (vCPUs)  
 - 2 gb de memoria ram 
 - Capacidad del disco es de 20GB
 - Sistema operativo es Ubuntu versión 22.04.
@@ -103,8 +102,8 @@ Resultado: Exitoso
 
 
 * Se puede observar que los tiempos de respuesta para el inicio de sesión inicialmente de un promedio de 301 ms, posteriormente, cuando entran las nuevas instancias de ejecución, este se reduce a menos de 297 ms.
-* El tiempo de respuesta no es el esperado debido a que el software de pruebas JMeter se ejecuta en una máquina local en Colombia y los servidores de GCP se encuentran en la región us-west. La distancia física afecta la latencia, el troughput y el porcentaje de errores.
-* El porcentaje de errores ha sido 0.026, lo que nos permite concluir que el sistema de autenticación se acerca al valor esperado, cosa que no fue posible lograr en el experimento anterior.
+* El tiempo de respuesta es el esperado en el criterio de aceptación.
+* El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de autenticación funciona sin ningún problema, cosa que no fue posible lograr en el experimento anterior. Esto se debe a que en el experimento anterior se configuraron máquinas de tipo e2-small, las cuales no siempre reservan las 2 vCPUs esperadas.
 
 ### Cargar un video
 #### Gráfica de tiempo de respuesta
@@ -112,7 +111,7 @@ Resultado: Exitoso
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/5560088e-e331-40ab-b3bd-6d3aff894b8b)
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/399d6e55-ba9b-4690-84ab-a615bfc573d8)
 
-* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene uma media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo de respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
+* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene uma media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo dé respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
 * El tiempo de respuesta no es el esperado debido a que el software de pruebas JMeter se ejecuta en una máquina local en Colombia y los servidores de GCP se encuentran en la región us-west. La distancia física afecta la latencia, el troughput y el porcentaje de errores.
 * El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de subida de video funciona sin ningún problema.
 
