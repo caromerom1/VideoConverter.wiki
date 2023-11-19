@@ -119,6 +119,7 @@ Resultado: Exitoso
 
 ## Conclusiones
 * La creación de un balanceador de carga, y la implementación de la auto-escalabilidad, permite aumentar la disponibilidad de la aplicación, favoreciendo la mejora de tiempos de respuesta, ya que al aumentar automáticamente la capacidad de cómputo, se puede tener tiempos promedio similares en la respuesta.
-* La implementación del servicio de Pub/Sub de GCP permite mejorar los tiempso de respuesta si se comparan con los de la entrega anterior, permitiendo cumplir satisfactoriamente los criterios de aceptación
+* La implementación del servicio de Pub/Sub de GCP permite mejorar los tiempso de respuesta si se comparan con los de la entrega anterior, permitiendo cumplir satisfactoriamente los criterios de aceptación.
+* Teniendo en cuenta la prueba del cargue de video de la entrega anterior, podemos ver que se aumenta el tiempo de respuesta, pero se deve tener en consideración que el video que se eligió para esta entrega es considerablemente más pesado que el de la entrega anterior, lo que significa un poco más de esfuerzo para la API.
 * Ejecutar la herramienta de prueba JMeter en una máquina local, puede aumentar la latencia al evaluar endpoints que se encuentran en servidores de GCP debido a que la distancia física retrasa la transferencia de datos.
 * Los tiempos de respuesta de las peticiones en ambos escenarios clave fue constante, lo que indica que la aplicación está funcionando de manera correcta sin tiempos de espera fuera de lo común implementando las tecnologías de los buckets y auto-scaling
