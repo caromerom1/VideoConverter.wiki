@@ -102,7 +102,7 @@ Resultado: Exitoso
 
 
 * Se puede observar que los tiempos de respuesta para el inicio de sesión inicialmente de un promedio de 301 ms, posteriormente, cuando entran las nuevas instancias de ejecución, este se reduce a menos de 297 ms.
-* El tiempo de respuesta es el esperado en el criterio de aceptación.
+* El tiempo de respuesta es el esperado según el criterio de aceptación planteado.
 * El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de autenticación funciona sin ningún problema, cosa que no fue posible lograr en el experimento anterior. Esto se debe a que en el experimento anterior se configuraron máquinas de tipo e2-small, las cuales no siempre reservan las 2 vCPUs esperadas.
 
 ### Cargar un video
@@ -112,7 +112,7 @@ Resultado: Exitoso
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/399d6e55-ba9b-4690-84ab-a615bfc573d8)
 
 * Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene uma media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo dé respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
-* El tiempo de respuesta no es el esperado debido a que el software de pruebas JMeter se ejecuta en una máquina local en Colombia y los servidores de GCP se encuentran en la región us-west. La distancia física afecta la latencia, el troughput y el porcentaje de errores.
+* El tiempo de respuesta es el esperado, según los criterios de aceptación planteados.
 * El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de subida de video funciona sin ningún problema.
 
 
