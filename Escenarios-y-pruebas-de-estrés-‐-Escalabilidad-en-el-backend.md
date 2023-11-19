@@ -3,7 +3,7 @@
 En esta sexta semana la aplicación está corriendo en la nube, en dos grupos de autoscaling de GCP que maneja entre 1 y 3 instancians tanto de la API como del VideoConverter. Además, encontramos el servicio de Pub/Sub de google, el cual se encarga de comunicar el componente de VideoConverter y la API. Por otro lado, tiene un bucket GCP para alojar los videos, y, un balanceador de carga encargado de distribuir los requests a la API en el instance group. Adicionalmente, se configuró un healthcheck para comprobar el estado de las instancias utilizadas por el balanceador de carga. Por último, un componente de base de datos usando el servicio cloud SQL de GCP. Cada instancia se encuentra en la región de us-west. 
 
 El tipo de máquina para la instancia de CloudSQL es:
-- e2-small
+- Sandbox
 - 3.75 GB de memoria ram
 - 10GB de almacenamiento en SSD
 - 1 procesador virtual (vCPUs).
