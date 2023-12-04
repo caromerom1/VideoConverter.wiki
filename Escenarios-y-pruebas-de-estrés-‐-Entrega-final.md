@@ -112,7 +112,7 @@ Resultado: Exitoso
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/2d1d30c4-f104-4c85-94ca-15f8083a5afa)
 
 
-* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene una media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo dé respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevemnete el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
+* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene una media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo dé respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevamente el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
 * El tiempo de respuesta es el esperado, según los criterios de aceptación planteados.
 * El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de subida de video funciona sin ningún problema.
 
