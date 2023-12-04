@@ -36,6 +36,6 @@
 
 * [Arquitectura de la aplicación](https://github.com/caromerom1/VideoConverter/wiki/Arquitectura-de-la-aplicaci%C3%B3n-%E2%80%90-Entrega-final)
 
-* [Escenarios y pruebas de estrés]()
+* [Escenarios y pruebas de estrés](https://github.com/caromerom1/VideoConverter/wiki/Escenarios-y-pruebas-de-estr%C3%A9s-%E2%80%90-Entrega-final)
 
 * [Video sustentación]()
