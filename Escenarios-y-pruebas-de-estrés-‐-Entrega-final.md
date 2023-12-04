@@ -72,10 +72,10 @@ _Iniciar sesión_
 
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
-| Iteración 1| 4000   |4000 |301   |300 |0|0|
-| Iteración 2| 4000   |4000 |299   |300 |0|0|
-| Iteración 3| 4000   |4000 |297   |300 |0|0|
-| Promedio| 4000   |4000 |299   |300 |0.016|0|
+| Iteración 1| 4000   |4000 |230   |300 |0|0|
+| Iteración 2| 4000   |4000 |230   |300 |0|0|
+| Iteración 3| 4000   |4000 |229   |300 |0|0|
+| Promedio| 4000   |4000 |299,6    |300 |0|0|
 ||Criterio se cumple: **Si**||Criterio se cumple: **Si**||Criterio se cumple: **Si**||
 
 
@@ -84,10 +84,10 @@ Resultado: Exitoso
 _Subir video_ 
 | Numero de iteración  | Resultado obtenido Criterio 1 (s) |Resultado esperado Criterio 1(s)|Resultado obtenido Criterio 2(ms) |Resultado esperado Criterio 2(ms)|Resultado obtenido Criterio 3 |Resultado esperado Criterio 3|
 | ------------- | ------------- |------------- | ------------- |------------- | ------------- |------------- |
-| Iteración 1| 10   |10 |2532   |3000 |0|0|
-| Iteración 2| 10   |10 |2613   |3000 |0|0|
-| Iteración 3| 10   |10 |3067   |3000 |0|0|
-| Promedio| 10   |10 |2737   |1200 |0|0|
+| Iteración 1| 10   |10 |2705   |3000 |0|0|
+| Iteración 2| 10   |10 |2787   |3000 |0|0|
+| Iteración 3| 10   |10 |2780   |3000 |0|0|
+| Promedio   | 10   |10 |2757.3 |3000 |0|0|
 ||Criterio se cumple: **Si**||Criterio se cumple: **Si**||Criterio se cumple: **Sí**||
 
 
