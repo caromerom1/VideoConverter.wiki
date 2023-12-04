@@ -32,7 +32,7 @@
 
 * [Video sustentación](https://github.com/caromerom1/VideoConverter/wiki/Video-sustentaci%C3%B3n-entrega-4)
 
-# Sistema de conversión Cloud -Despliegue PaaS
+# Despliegue PaaS
 
 * [Arquitectura de la aplicación]()
 
