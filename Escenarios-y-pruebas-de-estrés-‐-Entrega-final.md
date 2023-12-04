@@ -1,6 +1,6 @@
 # Análisis de capacidad de convertidor. 
 ## Infraestructura actual y esperada: 
-En esta sexta semana la aplicación está corriendo en la nube, en dos grupos de autoscaling (API y VideoConverter) de GCP que maneja entre 1 y 3 instancias cada uno. Además, encontramos el servicio de Pub/Sub de google, el cual se encarga de comunicar el componente de VideoConverter y la API. Por otro lado, tiene un bucket GCP para alojar los videos, y un balanceador de carga encargado de distribuir los requests a la API en el instance group. Adicionalmente, se configuró un healthcheck para comprobar el estado de las instancias utilizadas por el balanceador de carga. Por último, un componente de base de datos usando el servicio cloud SQL de GCP. Cada instancia se encuentra en la región de us-west. 
+En esta octava y última semana, la aplicación está corriendo en la nube, en dos instancias de Google Cloud Run de GCP que maneja entre 0 y 3 contenedores cada uno. Además, encontramos el servicio de Pub/Sub de google, el cual se encarga de comunicar el componente de VideoConverter y la API. Por otro lado, tiene un bucket GCP para alojar los videos. Por último, un componente de base de datos usando el servicio cloud SQL de GCP. Cada instancia se encuentra en la región de us-west1. 
 
 El tipo de máquina para la instancia de CloudSQL es:
 - Sandbox
