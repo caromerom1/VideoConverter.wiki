@@ -7,14 +7,12 @@ El tipo de máquina para la instancia de CloudSQL es:
 - 3.75 GB de memoria ram
 - 10GB de almacenamiento en SSD
 - 1 procesador virtual (vCPUs).
+- Región: us-west1
 
-Las especificaciones de las instancias para el resto de componentes son configuración:
-- e2 
-- Tipo de máquina e2-Custom 
+Las especificaciones de los contenedores de Google Cloud Run son:
 - 2 procesadores virtuales (vCPUs)  
-- 2 gb de memoria ram 
-- Capacidad del disco es de 20GB
-- Sistema operativo es Ubuntu versión 22.04.
+- 2 gb de memoria ram
+- Región: us-west1 
 
 Se espera que el entorno de pruebas sea en una máquina virtual que esté en la nube corriendo diferentes contenedores, entre otros el de la API en sí misma. Por el mismo hecho de que la infraestructura y la solución tecnológica de despliegue va a cambiar, es que se tiene este documento de análisis de capacidad para seguir una ruta de escenario de pruebas para los diferentes escenarios que se vayan a implementar. El objetivo es poder determinar la capacidad de la aplicación de conversión de archivos, en términos de lanzamiento de peticiones, usuarios en simultáneo utilizando la aplicación, entre otras. En resumen, dada una infraestructura X cuál será la capacidad de la misma. 
 
