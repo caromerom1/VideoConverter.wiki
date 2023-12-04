@@ -99,7 +99,7 @@ Resultado: Exitoso
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/ab30fa4d-5954-4089-8c68-aacbacff33b9)
 
 
-* Se puede observar que los tiempos de respuesta para el inicio de sesión inicialmente de un promedio de 301 ms, posteriormente, cuando entran las nuevas instancias de ejecución, este se reduce a menos de 297 ms.
+* Se puede observar que los tiempos de respuesta para el inicio de sesión inicialmente de un promedio de 230 ms, posteriormente, cuando entran las nuevas instancias de ejecución, este se reduce ligeramente a un tiempo de 229 ms.
 * El tiempo de respuesta es el esperado según el criterio de aceptación planteado.
 * El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de autenticación funciona sin ningún problema, cosa que no fue posible lograr en el experimento anterior. Esto se debe a que en el experimento anterior se configuraron máquinas de tipo e2-small, las cuales no siempre reservan las 2 vCPUs esperadas.
 
@@ -110,7 +110,7 @@ Resultado: Exitoso
 ![image](https://github.com/caromerom1/VideoConverter/assets/124220935/2d1d30c4-f104-4c85-94ca-15f8083a5afa)
 
 
-* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene una media de 2737 ms, en esta gráfica, se puede ver claramente que el tiempo dé respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevamente el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
+* Se puede observar que los tiempos dé respuesta para el cargue de un video fluctuante, más, sin embargo, tiene una media de 2757.3 ms, en esta gráfica, se puede ver claramente que el tiempo dé respuesta de una instancia se incrementa, lo que se traduce en un incremento de recurso de procesamiento, lo que genera que se creen nuevas instancias, y de esta forma se reduce nuevamente el tiempo de procesamiento, debido al aumento en la capacidad de cómputo para dicha tarea.
 * El tiempo de respuesta es el esperado, según los criterios de aceptación planteados.
 * El porcentaje de errores ha sido 0, lo que nos permite concluir que el sistema de subida de video funciona sin ningún problema.
 
