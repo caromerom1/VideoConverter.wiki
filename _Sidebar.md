@@ -34,7 +34,7 @@
 
 # Despliegue PaaS
 
-* [Arquitectura de la aplicación]()
+* [Arquitectura de la aplicación](https://github.com/caromerom1/VideoConverter/wiki/Arquitectura-de-la-aplicaci%C3%B3n-%E2%80%90-Entrega-final)
 
 * [Escenarios y pruebas de estrés]()
 
