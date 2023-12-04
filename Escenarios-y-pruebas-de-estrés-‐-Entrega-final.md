@@ -62,7 +62,7 @@ Prueba la capacidad de subida de videos, esta ruta se encuentra en el endpoint P
 2. El tiempo de respuesta de una petición no debe ser superior a 3000 milisegundos.
 3. Se espera un porcentaje de fallos de 0%  
  
-* Datos de prueba: Se va a cargar un archivo de video de 15MB en cada petición. 
+* Datos de prueba: Se va a cargar un archivo de video de 12.3MB en cada petición. 
 
 * Iteraciones: 3 iteraciones. 
 
